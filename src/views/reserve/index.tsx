@@ -12,7 +12,7 @@ import { useWallet } from "../../contexts/wallet";
 import { deposit } from './../../actions/deposit';
 import './style.less';
 
-import { DepositAdd } from './../../components/DepositAdd';
+import { DepositInput } from '../../components/DepositInput';
 import { UserLendingCard } from './../../components/UserLendingCard';
 import { ReserveStatus } from './../../components/ReserveStatus';
 
