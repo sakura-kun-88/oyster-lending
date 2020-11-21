@@ -2,10 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useLendingReserve, useTokenName, useUserAccounts, useUserBalance } from '../../hooks';
 import { LendingReserve, LendingReserveParser } from "../../models/lending";
 import { TokenIcon } from "../TokenIcon";
-import { formatNumber } from "../../utils/utils";
 import { Button, Card } from "antd";
 import { useParams } from "react-router-dom";
-import { cache, useAccount } from "../../contexts/accounts";
 import { NumericInput } from "../Input/numeric";
 import { useConnection } from "../../contexts/connection";
 import { useWallet } from "../../contexts/wallet";
@@ -25,26 +23,6 @@ export const DepositInput = (props: { className?: string, reserve: LendingReserv
   const name = useTokenName(reserve?.liquidityMint);
   const { balance: tokenBalance, accounts: fromAccounts } = useUserBalance(reserve?.liquidityMint);
   // const collateralBalance = useUserBalance(reserve?.collateralMint);
-
-  useEffect(() => {
-    (async () => {
-      console.log(`utlization: ${reserve.maxUtilizationRate}`)
-      console.log(`cumulativeBorrowRate: ${reserve.cumulativeBorrowRate.toString()}`)
-      console.log(`cumulativeBorrowRate: ${reserve.cumulativeBorrowRate.toString()}`)
-      console.log(`totalBorrows: ${reserve.totalBorrows.toString()}`)
-      console.log(`totalLiquidity: ${reserve.totalLiquidity.toString()}`)
-      console.log(`lendingMarket: ${reserve.lendingMarket.toBase58()}`);
-
-      const lendingMarket = await cache.get(reserve.lendingMarket);
-      console.log(`lendingMarket quote: ${lendingMarket?.info.quoteMint.toBase58()}`);
-
-      console.log(`liquiditySupply: ${reserve.liquiditySupply.toBase58()}`);
-      console.log(`liquidityMint: ${reserve.liquidityMint.toBase58()}`);
-      console.log(`collateralSupply: ${reserve.collateralSupply.toBase58()}`);
-      console.log(`collateralMint: ${reserve.collateralMint.toBase58()}`);
-      console.log(`dexMarket: ${reserve.dexMarket.toBase58()}`);
-    })();
-  }, [reserve])
 
   const onDeposit = useCallback(() => {
     deposit(
