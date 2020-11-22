@@ -39,7 +39,7 @@ export const withdraw = async (
   );
 
   const [authority] = await PublicKey.findProgramAddress(
-    [reserve.lendingMarket.toBuffer()], // which account should be authority
+    [reserve.lendingMarket.toBuffer()], 
     LENDING_PROGRAM_ID
   );
 

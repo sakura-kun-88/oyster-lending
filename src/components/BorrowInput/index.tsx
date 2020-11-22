@@ -1,64 +1,16 @@
 import React, { useCallback, useMemo, useState } from "react";
-import { useLendingReserves, useTokenName, useUserBalance } from "../../hooks";
+import { useTokenName, useUserBalance } from "../../hooks";
 import { LendingReserve, LendingReserveParser } from "../../models";
 import { TokenIcon } from "../TokenIcon";
-import { getTokenName } from "../../utils/utils";
-import { Button, Card, Select } from "antd";
+import { Button, Card } from "antd";
 import { cache, ParsedAccount } from "../../contexts/accounts";
 import { NumericInput } from "../Input/numeric";
-import { useConnection, useConnectionConfig } from "../../contexts/connection";
+import { useConnection } from "../../contexts/connection";
 import { useWallet } from "../../contexts/wallet";
 import { borrow } from "../../actions";
 import { PublicKey } from "@solana/web3.js";
+import { CollateralSelector } from "./../CollateralSelector";
 import "./style.less";
-
-const { Option } = Select;
-
-const CollateralSelector = (props: {
-  reserve: LendingReserve;
-  mint?: string;
-  onMintChange: (id: string) => void;
-}) => {
-  const { reserveAccounts } = useLendingReserves();
-  const { tokenMap } = useConnectionConfig();
-
-  return (
-    <Select
-      size="large"
-      showSearch
-      style={{ minWidth: 120 }}
-      placeholder="Collateral"
-      value={props.mint}
-      onChange={(item) => {
-        if (props.onMintChange) {
-          props.onMintChange(item);
-        }
-      }}
-      filterOption={(input, option) =>
-        option?.name?.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      }
-    >
-      {reserveAccounts
-        .filter((reserve) => reserve.info !== props.reserve)
-        .map((reserve) => {
-          const mint = reserve.info.liquidityMint.toBase58();
-          const address = reserve.pubkey.toBase58();
-          const name = getTokenName(tokenMap, mint);
-          return (
-            <Option key={address} value={address} name={name} title={address}>
-              <div
-                key={address}
-                style={{ display: "flex", alignItems: "center" }}
-              >
-                <TokenIcon mintAddress={mint} />
-                {name}
-              </div>
-            </Option>
-          );
-        })}
-    </Select>
-  );
-};
 
 export const BorrowInput = (props: {
   className?: string;
