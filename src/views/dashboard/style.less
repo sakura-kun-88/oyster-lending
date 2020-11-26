@@ -27,3 +27,24 @@
     flex: 80px
   }
 }
+
+.dashboard-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.dashboard-right {
+  flex: 50%;
+}
+
+.dashboard-left {
+  flex: 50%;
+}
+
+@media (max-width: 600px) {
+  .dashboard-right, .dashboard-left {
+    flex: 100%;
+  }
+}
